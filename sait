@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Skins - KICKS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a001a 0%, #330033 25%, #660033 50%, #330033 75%, #1a001a 100%);
+            color: #f0e6ff;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(90deg, #ff00cc, #ff0066, #ff3300);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 0, 102, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e6ccff;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 0 5px rgba(230, 204, 255, 0.7);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skin-card {
+            background: rgba(40, 0, 40, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 0, 102, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            padding: 3px;
+        }
+
+        .skin-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00cc, #ff0066, #ff3300, #ff0066, #ff00cc);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.8;
+            animation: neon-border 3s linear infinite;
+            background-size: 400% 400%;
+        }
+
+        .skin-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.7);
+        }
+
+        .skin-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .skin-name {
+            padding: 15px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, #ff00cc, #ff0066);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px rgba(255, 0, 102, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 0, 102, 0.3);
+            color: #cc99ff;
+            font-size: 0.9rem;
+        }
+
+        @keyframes neon-border {
+            0% {
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: hue-rotate(90deg);
+            }
+            100% {
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Rust Skins</h1>
+            <p class="subtitle">Коллекция редких и популярных скинов для Rust в неоновом стиле</p>
+        </header>
+        
+        <main>
+            <div class="gallery">
+                <!-- Скин 1 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 1" class="skin-image">
+                    <div class="skin-name">Неоновая ярость</div>
+                </div>
+                
+                <!-- Скин 2 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 2" class="skin-image">
+                    <div class="skin-name">Фиолетовый демон</div>
+                </div>
+                
+                <!-- Скин 3 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 3" class="skin-image">
+                    <div class="skin-name">Кровавая луна</div>
+                </div>
+                
+                <!-- Скин 4 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 4" class="skin-image">
+                    <div class="skin-name">Плазменный клинок</div>
+                </div>
+                
+                <!-- Скин 5 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 5" class="skin-image">
+                    <div class="skin-name">Пурпурный дракон</div>
+                </div>
+                
+                <!-- Скин 6 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 6" class="skin-image">
+                    <div class="skin-name">Радужный хаос</div>
+                </div>
+                
+                <!-- Скин 7 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 7" class="skin-image">
+                    <div class="skin-name">Кримзонный страж</div>
+                </div>
+                
+                <!-- Скин 8 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 8" class="skin-image">
+                    <div class="skin-name">Лавандовый кошмар</div>
+                </div>
+                
+                <!-- Скин 9 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 9" class="skin-image">
+                    <div class="skin-name">Электрический шторм</div>
+                </div>
+                
+                <!-- Скин 10 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 10" class="skin-image">
+                    <div class="skin-name">Пламенный вихрь</div>
+                </div>
+                
+                <!-- Скин 11 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 11" class="skin-image">
+                    <div class="skin-name">Малиновый туман</div>
+                </div>
+                
+                <!-- Скин 12 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 12" class="skin-image">
+                    <div class="skin-name">Неоновый призрак</div>
+                </div>
+                
+                <!-- Скин 13 -->
+                <div class="skin-card">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rust Skin 13" class="skin-image">
+                    <div class="skin-name">Пурпурный феникс</div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Rust Neon Skins Collection &copy; 2023 | Все права защищены</p>
+        </footer>
+    </div>
+</body>
+</html>
